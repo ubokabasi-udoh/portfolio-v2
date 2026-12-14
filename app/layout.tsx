@@ -5,7 +5,7 @@ import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { Navigation } from "@/components/navigation";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { ScrollVideoBg } from "@/components/scroll-video-bg";
-import { Metadata } from "next";
+import { Metadata, Viewport } from "next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -66,10 +66,6 @@ export const metadata: Metadata = {
   ],
   creator: "Ubok-Abasi Udoh",
   publisher: "Ubok-Abasi Udoh",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
   alternates: {
     canonical: "/",
     languages: {
@@ -124,6 +120,13 @@ export const metadata: Metadata = {
   applicationName: "Ubokabasi Udoh's Portfolio Website",
   category: "Developer Portfolio",
   referrer: "origin-when-cross-origin",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#07080B" },
+  ],
 };
 
 export default function RootLayout({
