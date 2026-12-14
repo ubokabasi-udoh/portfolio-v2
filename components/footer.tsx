@@ -1,40 +1,42 @@
-// components/footer.tsx
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Github, Linkedin, Mail, MessageSquare, Send } from "lucide-react";
+import { Github, Linkedin, Mail, MessageSquare, Send, ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="container flex backdrop-blur-md transition-colors duration-300 bg-white/0 border-b border-black/0 dark:bg-black/0 dark:border-white/0">
-      <div className="container mx-auto px-4 py-20">
-        <div className="grid grid-cols-12 gap-x-0 gap-y-6 sm:gap-12">
+    <footer className="w-full border-t border-white/[0.08] bg-[#07080B]/70 backdrop-blur-md">
+      <div className="max-w-6xl mx-auto px-6 py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Call to Action */}
           <motion.div
-            className="col-span-12 lg:col-span-6"
-            initial={{ opacity: 0, y: 20 }}
+            className="lg:col-span-6"
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-2xl md:text-3xl font-bold mb-6 dark:text-white text-black">
-              Let's Build Something Amazing
-            </h2>
-            <p className="text-lg dark:text-gray-300 text-gray-600 mb-8">
-              Have a project in mind or want to discuss potential opportunities?
-              I'm always open to interesting conversations and collaborations.
+            <p className="font-mono text-xs tracking-widest uppercase text-sky-400 mb-3">
+              05 / NEXT STEP
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold mb-4 text-white">
+              Let&apos;s build something sharp.
+            </h2>
+            <p className="text-base text-zinc-400 mb-8 max-w-md leading-relaxed">
+              Have a product in mind or looking for a frontend engineer who cares
+              about speed, clarity, and craft? Let&apos;s talk.
+            </p>
+            <div className="flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="w-full px-6 py-3 bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-600 transition-colors text-center"
+                className="px-6 py-3 bg-white text-zinc-950 font-medium text-sm rounded-full hover:bg-zinc-200 transition-colors inline-flex items-center gap-2"
               >
                 Get In Touch
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/projects"
-                className="w-full px-6 py-3 border border-gray-300 dark:border-gray-600 font-medium rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-center"
+                className="px-6 py-3 border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white font-medium text-sm rounded-full transition-colors"
               >
                 View My Work
               </Link>
@@ -43,57 +45,51 @@ export function Footer() {
 
           {/* Contact Information */}
           <motion.div
-            className="col-span-12 min-[550px]:col-span-7 lg:col-span-3"
-            initial={{ opacity: 0, y: 20 }}
+            className="lg:col-span-3"
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+            transition={{ delay: 0.08 }}
           >
-            <h3 className="text-xl font-bold mb-6 dark:text-white text-black">
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-zinc-400 mb-5">
               Contact Info
             </h3>
             <ul className="space-y-4">
-              <li className="flex items-start gap-4">
-                <Mail className="w-5 h-5 mt-1 text-blue-500" />
+              <li className="flex items-start gap-3">
+                <Mail className="w-4 h-4 mt-1 text-sky-400 shrink-0" />
                 <div>
-                  <p className="text-sm dark:text-gray-400 text-gray-500">
-                    Email
-                  </p>
+                  <p className="text-xs font-mono text-zinc-500">Email</p>
                   <a
                     href="mailto:ubokabasi.o.udoh@gmail.com"
-                    className="text-blue-500 hover:underline"
+                    className="text-sm text-zinc-200 hover:text-sky-400 transition-colors break-all"
                   >
                     ubokabasi.o.udoh@gmail.com
                   </a>
                 </div>
               </li>
-              <li className="flex items-start gap-4">
-                <MessageSquare className="w-5 h-5 mt-1 text-blue-500" />
+              <li className="flex items-start gap-3">
+                <MessageSquare className="w-4 h-4 mt-1 text-sky-400 shrink-0" />
                 <div>
-                  <p className="text-sm dark:text-gray-400 text-gray-500">
-                    Phone/WhatsApp
-                  </p>
+                  <p className="text-xs font-mono text-zinc-500">WhatsApp</p>
                   <a
                     href="https://wa.link/janzun"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-500 hover:underline"
+                    className="text-sm text-zinc-200 hover:text-sky-400 transition-colors"
                   >
                     +234 812 570 2091
                   </a>
                 </div>
               </li>
-              <li className="flex items-start gap-4">
-                <Send className="w-5 h-5 mt-1 text-blue-500" />
+              <li className="flex items-start gap-3">
+                <Send className="w-4 h-4 mt-1 text-sky-400 shrink-0" />
                 <div>
-                  <p className="text-sm dark:text-gray-400 text-gray-500">
-                    Telegram
-                  </p>
+                  <p className="text-xs font-mono text-zinc-500">Telegram</p>
                   <a
                     href="https://t.me/basiudoh"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-500 hover:underline"
+                    className="text-sm text-zinc-200 hover:text-sky-400 transition-colors"
                   >
                     @basiudoh
                   </a>
@@ -104,61 +100,52 @@ export function Footer() {
 
           {/* Social Links */}
           <motion.div
-            className="col-span-12 min-[550px]:col-span-5 lg:col-span-3"
-            initial={{ opacity: 0, y: 20 }}
+            className="lg:col-span-3"
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+            transition={{ delay: 0.14 }}
           >
-            <h3 className="text-xl font-bold mb-6 dark:text-white text-black">
-              Connect With Me
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-zinc-400 mb-5">
+              Connect
             </h3>
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               <a
                 href="https://github.com/ubokabasi-udoh"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                className="p-3 rounded-full surface-card text-zinc-300 hover:text-white hover:border-sky-400/40 transition-all"
                 aria-label="GitHub"
               >
-                <Github className="w-5 h-5" />
+                <Github className="w-4 h-4" />
               </a>
               <a
                 href="https://www.linkedin.com/in/ubokabasi-udoh/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                className="p-3 rounded-full surface-card text-zinc-300 hover:text-white hover:border-sky-400/40 transition-all"
                 aria-label="LinkedIn"
               >
-                <Linkedin className="w-5 h-5" />
+                <Linkedin className="w-4 h-4" />
               </a>
               <a
                 href="mailto:ubokabasi.o.udoh@gmail.com"
-                className="p-3 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                className="p-3 rounded-full surface-card text-zinc-300 hover:text-white hover:border-sky-400/40 transition-all"
                 aria-label="Email"
               >
-                <Mail className="w-5 h-5" />
+                <Mail className="w-4 h-4" />
               </a>
             </div>
           </motion.div>
         </div>
 
         {/* Copyright */}
-        <motion.div
-          className="border-t border-gray-200 dark:border-gray-800 mt-16 pt-8 text-center dark:text-gray-400 text-gray-500"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
+        <div className="border-t border-white/[0.06] mt-16 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
           <p>
-            © 2023 - {new Date().getFullYear()} Ubok-Abasi Udoh. All rights
-            reserved.
+            © 2023 - {new Date().getFullYear()} Ubok-Abasi Udoh. All rights reserved.
           </p>
-          {/* <p className="mt-2 text-sm">
-            Built with Next.js, Tailwind CSS, and Framer Motion
-          </p> */}
-        </motion.div>
+          <p>Crafted with Next.js &amp; Tailwind CSS</p>
+        </div>
       </div>
     </footer>
   );

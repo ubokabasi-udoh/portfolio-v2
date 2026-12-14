@@ -1,13 +1,28 @@
 // app/layout.tsx
 import "./globals.css";
 import { Providers } from "./providers";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { Navigation } from "@/components/navigation";
-import { Cursor } from "@/components/cursor";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { ScrollVideoBg } from "@/components/scroll-video-bg";
 import { Metadata } from "next";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ubokabasi-udoh.vercel.app/"),
@@ -117,17 +132,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body
-        className={`${inter.className} bg-white dark:bg-black transition-colors duration-300`}
-      >
+      <body className="bg-[#07080B] text-zinc-100 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-100 overflow-x-hidden">
+        <ScrollVideoBg />
         <Providers>
           <SmoothScroll>
-            {/* <Cursor /> */}
             <Navigation />
             {children}
           </SmoothScroll>

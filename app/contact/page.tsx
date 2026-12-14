@@ -4,19 +4,22 @@ import { MotionDiv } from '@/components/motion-div';
 
 export default function ContactPage() {
   return (
-    <div className="container py-20">
-      <div className="w-full mx-auto px-4">
+    <div className="pt-32 pb-24">
+      <div className="max-w-6xl mx-auto px-6">
         <MotionDiv
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-20 w-full"
+          transition={{ duration: 0.45 }}
+          className="mb-12 w-full"
         >
-          <h1 className="text-3xl md:text-4xl font-bold mb-4 dark:text-white text-black">
+          <p className="font-mono text-xs tracking-widest uppercase text-sky-400 mb-3">
+            CONTACT
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-white">
             Get in Touch
           </h1>
-          <p className="text-lg dark:text-gray-300 text-gray-600 max-w-3xl">
-            Have a project in mind or want to discuss potential opportunities? I'm always open to interesting conversations and collaborations.
+          <p className="text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
+            Have a project in mind or want to discuss potential opportunities? I&apos;m always open to interesting conversations and collaborations.
           </p>
         </MotionDiv>
 

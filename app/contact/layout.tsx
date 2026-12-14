@@ -8,7 +8,7 @@ export default function RootLayout({
 
   return (
     <>
-      <main className="pt-8 max-w-[1000px]">
+      <main className="w-full min-h-screen">
         {children}
       </main>
     </>

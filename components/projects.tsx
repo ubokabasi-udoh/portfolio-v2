@@ -1,14 +1,29 @@
-// components/projects.tsx
 "use client";
 
 import { motion } from "framer-motion";
-import { ProjectCard } from "./project-card";
+import { ProjectCard, Project } from "./project-card";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-const projects = [
+const featuredProject: Project = {
+  title: "Staff Credit",
+  eyebrow: "FinTech · Featured Spotlight",
+  description:
+    "B2B corporate employee credit and emergency fund access console—balancing high-conversion onboarding flows with responsible-lending guardrails.",
+  tags: ["React", "Redux", "TypeScript"],
+  link: "https://console.bankbox.africa/register/tapcredit",
+  images: [
+    "https://res.cloudinary.com/dj5wh1pcv/image/upload/v1767869052/tapcredit-signup_avwfpo.png",
+    "https://res.cloudinary.com/dj5wh1pcv/image/upload/v1767869052/tapcredit-onboarding_mwbglp.png",
+    "https://res.cloudinary.com/dj5wh1pcv/image/upload/v1767869052/tapcredit-add-users_oedoew.png",
+  ],
+};
+
+const projects: Project[] = [
   {
     title: "School Wallet",
-    description: "Secure school fees management system",
+    description:
+      "Secure school fees management system with real-time financial reporting and payment tracking.",
     tags: ["React", "Redux", "Recharts"],
     link: "https://school-wallet-ex-iasr.vercel.app/",
     images: [
@@ -19,9 +34,10 @@ const projects = [
   },
   {
     title: "Gradific",
-    description: "AI-powered grading tool for educators",
+    description:
+      "AI-powered grading workspace enabling educators to assess submissions and track student performance.",
     tags: ["Next.js", "TypeScript"],
-    link: "http://gradific.com/",
+    link: "https://gradific.com/",
     images: [
       "https://res.cloudinary.com/dj5wh1pcv/image/upload/v1745758037/gradific-home_vc4qau.png",
       "https://res.cloudinary.com/dj5wh1pcv/image/upload/v1745758063/gradific-signup_pxn16q.png",
@@ -30,7 +46,8 @@ const projects = [
   },
   {
     title: "ShopDesk",
-    description: "Inventory management system for small businesses",
+    description:
+      "Streamlined inventory and point-of-sale management platform built for small retail businesses.",
     tags: ["Next.js", "Redux", "TypeScript"],
     link: "https://shopdesk.im/",
     images: [
@@ -42,57 +59,41 @@ const projects = [
 
 export function Projects() {
   return (
-    <section className="conntainer mx-auto px-4 py-20">
-      <motion.h2
-        className="text-3xl md:text-4xl font-bold mb-12 dark:text-white text-black text-center"
-        initial={{ opacity: 0, y: 20 }}
+    <section id="projects" className="max-w-6xl mx-auto px-6 py-24 scroll-mt-24">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
+        transition={{ duration: 0.45 }}
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
       >
-        Projects Showcase
-      </motion.h2>
+        <div>
+          <p className="font-mono text-xs tracking-widest uppercase text-sky-400 mb-3">
+            03 / SELECTED WORK
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Projects Showcase
+          </h2>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-        {projects.map((project, index) => (
-          <div
-            className={`${
-              project.title === "School Wallet" ? "md:hidden lg:block" : ""
-            }`}
-            key={project.title}
-          >
-            <ProjectCard project={project} index={index} />
-          </div>
-        ))}
-      </div>
-
-      <motion.div
-        className="flex justify-center"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ delay: 0.4 }}
-      >
         <Link
           href="/projects"
-          className="px-8 py-4 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-gray-900/50 backdrop-blur-lg hover:border-blue-500/30 hover:shadow-[0_0_30px_rgba(30,143,255,0.1)] transition-all duration-300 text-center"
+          className="inline-flex items-center gap-2 text-sm font-medium text-zinc-300 hover:text-sky-400 transition-colors self-start sm:self-auto"
         >
-          <span className="inline-flex items-center gap-2 text-lg font-medium dark:text-white text-black">
-            View All Projects
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M14 5l7 7m0 0l-7 7m7-7H3"
-              />
-            </svg>
-          </span>
+          View All Projects
+          <ArrowRight className="w-4 h-4" />
         </Link>
       </motion.div>
+
+      <div className="space-y-6">
+        <ProjectCard project={featuredProject} index={0} featured />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.title} project={project} index={index + 1} />
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

@@ -80,27 +80,30 @@ const allProjects = [
 
 export default function ProjectsPage() {
   return (
-    <div className="py-20">
-      <div className="container mx-auto px-4">
+    <div className="pt-32 pb-24">
+      <div className="max-w-6xl mx-auto px-6">
         <MotionDiv
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.45 }}
         >
-          <h1 className="text-3xl md:text-4xl font-bold mb-4 dark:text-white text-black">
+          <p className="font-mono text-xs tracking-widest uppercase text-sky-400 mb-3">
+            ARCHIVE / SELECTED WORK
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-white">
             Projects
           </h1>
-          <p className="text-lg dark:text-gray-300 text-gray-600 mb-12 max-w-3xl">
-            A collection of my professional work and personal projects. Each one
-            represents a unique challenge and learning opportunity.
+          <p className="text-base sm:text-lg text-zinc-400 mb-14 max-w-2xl leading-relaxed">
+            A curated collection of FinTech consoles, SaaS tools, and experiments
+            I&apos;ve built and shipped.
           </p>
         </MotionDiv>
 
         <div className="mb-20">
-          <h2 className="text-xl md:text-2xl font-bold mb-8 dark:text-white text-black">
+          <h2 className="font-display text-xl sm:text-2xl font-bold mb-6 text-white">
             Featured Work
           </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
             {allProjects
               .filter((project) => project.featured)
               .map((project, index) => (
@@ -115,10 +118,10 @@ export default function ProjectsPage() {
         </div>
 
         <div>
-          <h2 className="text-xl md:text-2xl font-bold mb-8 dark:text-white text-black">
+          <h2 className="font-display text-xl sm:text-2xl font-bold mb-6 text-white">
             All Projects
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {allProjects.map((project, index) => (
               <ProjectCard
                 key={project.title}
